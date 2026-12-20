@@ -25,8 +25,12 @@ def build_import(folder, encoding, script):
         names = {source + ext for ext in (".asc", ".csv", ".asc.gz", ".csv.gz")}
         matches = [p for p in folder.rglob("*") if p.is_file() and p.name.lower() in names]
         if source == "trans" and not matches:
-            matches = sorted(folder.glob("trans_*.asc.gz"))
-            expected = [f"trans_{i:02d}.asc.gz" for i in range(6)]
+            matches = sorted(folder.glob("trans_*.asc"))
+            expected = [f"trans_{i:02d}.asc" for i in range(18)]
+            if not matches:
+                # Earlier versions distributed six compressed parts.
+                matches = sorted(folder.glob("trans_*.asc.gz"))
+                expected = [f"trans_{i:02d}.asc.gz" for i in range(6)]
             if [path.name for path in matches] != expected:
                 raise ValueError("Missing or unexpected Berka transaction parts")
         elif len(matches) != 1:
