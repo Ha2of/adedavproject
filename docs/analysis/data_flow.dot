@@ -1,0 +1,11 @@
+digraph flow {
+graph [rankdir=LR,pad=.25,dpi=150,bgcolor="white",nodesep=.35,ranksep=.45];
+node [shape=box,style="filled,rounded",fontname="DejaVu Sans",fontsize=13,fillcolor="#e7f4f1",color="#287c75",margin=".16,.12"];
+edge [color="#527085",arrowsize=.7];
+raw [label="Berka\n8 файлов ASC"];load [label="Python + COPY\nдаты, NULL, ключи"];
+bank [label="Схема bank\n8 исходных таблиц"];model [label="seed.sql\nучебные показатели",fillcolor="#f9ecdc"];
+view [label="borrower\nвладелец и договор"];mv [label="portfolio\nсрез 1998 года"];
+ana [label="risk_summary\nаналитик"]; export [label="pandas → CSV\nвладелец БД"];
+op [label="Оператор\nизменение договора"];lim [label="Проверка лимита"];audit [label="audit_log\nаудитор"];
+raw -> load -> bank -> view -> mv; view -> model -> mv; mv -> ana; mv -> export; op -> lim -> bank; bank -> audit; model -> audit;
+}

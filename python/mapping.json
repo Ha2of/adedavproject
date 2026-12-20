@@ -1,0 +1,98 @@
+{
+  "district": {
+    "table": "district",
+    "columns": {
+      "A1": "district_id",
+      "A2": "name",
+      "A3": "region"
+    },
+    "dates": []
+  },
+  "client": {
+    "table": "client",
+    "columns": {
+      "client_id": "client_id",
+      "district_id": "district_id"
+    },
+    "dates": []
+  },
+  "account": {
+    "table": "account",
+    "columns": {
+      "account_id": "account_id",
+      "district_id": "district_id",
+      "frequency": "statement_frequency",
+      "date": "opened_on"
+    },
+    "dates": [
+      "date"
+    ]
+  },
+  "disp": {
+    "table": "account_holder",
+    "columns": {
+      "disp_id": "holder_id",
+      "client_id": "client_id",
+      "account_id": "account_id",
+      "type": "holder_type"
+    },
+    "dates": []
+  },
+  "card": {
+    "table": "card",
+    "columns": {
+      "card_id": "card_id",
+      "disp_id": "holder_id",
+      "type": "card_type",
+      "issued": "issued_on"
+    },
+    "dates": [
+      "issued"
+    ]
+  },
+  "loan": {
+    "table": "loan",
+    "columns": {
+      "loan_id": "loan_id",
+      "account_id": "account_id",
+      "date": "issued_on",
+      "amount": "amount",
+      "duration": "term_months",
+      "payments": "monthly_payment",
+      "status": "status"
+    },
+    "dates": [
+      "date"
+    ]
+  },
+  "order": {
+    "table": "payment_order",
+    "columns": {
+      "order_id": "order_id",
+      "account_id": "account_id",
+      "bank_to": "recipient_bank",
+      "account_to": "recipient_account",
+      "amount": "amount",
+      "k_symbol": "purpose"
+    },
+    "dates": []
+  },
+  "trans": {
+    "table": "account_transaction",
+    "columns": {
+      "trans_id": "transaction_id",
+      "account_id": "account_id",
+      "date": "booked_on",
+      "type": "direction",
+      "operation": "operation",
+      "amount": "amount",
+      "balance": "balance_after",
+      "k_symbol": "purpose",
+      "bank": "partner_bank",
+      "account": "partner_account"
+    },
+    "dates": [
+      "date"
+    ]
+  }
+}

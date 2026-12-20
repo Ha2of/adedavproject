@@ -1,0 +1,82 @@
+{
+  "3": [
+    [
+      163.22,
+      10838,
+      0,
+      "Seq Scan ",
+      141.689
+    ],
+    [
+      8.834,
+      4906,
+      242,
+      "Bitmap Heap Scan , Bitmap Index Scan transaction_account_date",
+      8.834
+    ]
+  ],
+  "4": [
+    [
+      56.309,
+      10832,
+      0,
+      "Seq Scan ",
+      54.583
+    ],
+    [
+      0.566,
+      387,
+      0,
+      "Bitmap Heap Scan , Bitmap Index Scan transaction_account_date",
+      0.781
+    ]
+  ],
+  "5": [
+    [
+      96.407,
+      10899,
+      0,
+      "Seq Scan ",
+      96.407
+    ],
+    [
+      2.54,
+      1226,
+      0,
+      "Index Scan overdraft_date",
+      2.783
+    ]
+  ],
+  "6": [
+    [
+      63.817,
+      10832,
+      0,
+      "Seq Scan ",
+      63.817
+    ],
+    [
+      4.344,
+      66,
+      0,
+      "Index Scan transaction_date",
+      4.628
+    ]
+  ],
+  "7": [
+    [
+      90.743,
+      10832,
+      0,
+      "Seq Scan ",
+      97.43
+    ],
+    [
+      0.606,
+      700,
+      0,
+      "Bitmap Heap Scan , Bitmap Index Scan large_operations",
+      1.158
+    ]
+  ]
+}

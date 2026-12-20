@@ -1,0 +1,59 @@
+       relname       | n_live_tup | seq_scan | idx_scan | n_tup_ins | n_tup_upd | n_tup_del |  heap  | indexes | total  
+---------------------+------------+----------+----------+-----------+-----------+-----------+--------+---------+--------
+ account_transaction |    1056320 |       33 |      965 |   1056320 |         0 |         0 | 85 MB  | 58 MB   | 143 MB
+ account_holder      |       5369 |        3 |     5003 |      5369 |         0 |         0 | 480 kB | 392 kB  | 872 kB
+ account             |       4500 |        9 |  1068845 |      4500 |         0 |         0 | 544 kB | 160 kB  | 704 kB
+ payment_order       |       6471 |        2 |        0 |      6471 |         0 |         0 | 544 kB | 160 kB  | 704 kB
+ client              |       5369 |        1 |    10144 |      5369 |         0 |         0 | 344 kB | 136 kB  | 480 kB
+ financials          |       4774 |        1 |     5464 |      4774 |         0 |         0 | 288 kB | 136 kB  | 424 kB
+ collateral          |       1174 |        2 |        1 |      1174 |         0 |         0 | 88 kB  | 88 kB   | 176 kB
+ card                |        892 |        1 |        1 |       892 |         0 |         0 | 80 kB  | 48 kB   | 128 kB
+ loan                |        682 |     2069 |     1863 |       683 |         2 |         1 | 80 kB  | 40 kB   | 120 kB
+ portfolio           |        682 |        6 |        3 |      1364 |         0 |         0 | 80 kB  | 32 kB   | 112 kB
+ debt                |        682 |        1 |     4096 |       682 |         0 |         0 | 56 kB  | 40 kB   | 96 kB
+ audit_log           |          0 |        2 |        1 |         4 |         0 |         0 | 16 kB  | 16 kB   | 32 kB
+ district            |         77 |        1 |     9870 |        77 |         0 |         0 | 16 kB  | 16 kB   | 32 kB
+(13 rows)
+
+              indexrelname               | idx_scan | idx_tup_read | idx_tup_fetch | pg_size_pretty 
+-----------------------------------------+----------+--------------+---------------+----------------
+ account_pkey                            |  1068845 |      1073344 |       1073344 | 160 kB
+ client_pkey                             |    10144 |        15512 |         15512 | 136 kB
+ district_pkey                           |     9870 |         9946 |          9946 | 16 kB
+ financials_pkey                         |     5464 |        13647 |         13647 | 136 kB
+ debt_pkey                               |     4096 |         4095 |          4095 | 40 kB
+ one_owner                               |     2061 |      9252005 |             5 | 120 kB
+ account_holder_client_id_account_id_key |     2049 |         2049 |             0 | 136 kB
+ loan_pkey                               |     1863 |         1864 |          1861 | 40 kB
+ transaction_account_date                |      940 |        21244 |             0 | 21 MB
+ account_holder_pkey                     |      893 |         6261 |          6261 | 136 kB
+ transaction_date                        |       16 |        23876 |         23876 | 7392 kB
+ large_operations                        |        4 |         4932 |             0 | 56 kB
+ overdraft_date                          |        4 |         6136 |          6136 | 80 kB
+ portfolio_client                        |        3 |            5 |             5 | 32 kB
+ pledge_loan                             |        1 |            0 |             0 | 40 kB
+ account_transaction_pkey                |        1 |      1056320 |       1056320 | 29 MB
+ card_pkey                               |        1 |          892 |           892 | 48 kB
+ audit_log_pkey                          |        1 |            4 |             4 | 16 kB
+ collateral_pkey                         |        0 |            0 |             0 | 48 kB
+ payment_order_pkey                      |        0 |            0 |             0 | 160 kB
+(20 rows)
+
+       relname       | heap_blks_read | heap_blks_hit | idx_blks_read | idx_blks_hit 
+---------------------+----------------+---------------+---------------+--------------
+ account_transaction |          30448 |       2431337 |          4029 |      3063926
+ account_holder      |             70 |         14959 |            85 |        55312
+ account             |             65 |       2147101 |            24 |      2146314
+ payment_order       |             64 |          6615 |             2 |        12554
+ financials          |             39 |         23222 |            35 |        20065
+ client              |             24 |         25737 |            19 |        30634
+ loan                |             13 |         16833 |             5 |         4693
+ portfolio           |              8 |            50 |             6 |            2
+ collateral          |              8 |          2360 |             5 |         1946
+ debt                |              7 |          5456 |             9 |         9148
+ card                |              6 |          1626 |             7 |         1384
+ district            |              1 |         19738 |             3 |         9947
+ audit_log           |              0 |             5 |             1 |            6
+(13 rows)
+
+pg_stat_statements unavailable

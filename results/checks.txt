@@ -1,0 +1,39 @@
+BEGIN
+DO
+SET
+  risk  | clients | mean_debt |  issued  
+--------+---------+-----------+----------
+ HIGH   |      29 | 122809.92 |  4129572
+ LOW    |     483 |  44635.66 | 68144688
+ MEDIUM |     170 | 132460.36 | 30987480
+(3 rows)
+
+psql:sql/checks.sql:30: NOTICE:  OK: чтение клиентов запрещено
+psql:sql/checks.sql:30: NOTICE:  OK: удаление запрещено
+DO
+RESET
+SET
+psql:sql/checks.sql:48: NOTICE:  OK: Кредит 999999999 превышает 50% выручки. Лимит 93594.800
+psql:sql/checks.sql:48: NOTICE:  OK: Нет владельца или отчёта за предыдущий год
+DO
+RESET
+DO
+SET
+ client_id | risk | recalculated 
+-----------+------+--------------
+         2 | LOW  | LOW
+        25 | LOW  | LOW
+        31 | LOW  | LOW
+(3 rows)
+
+RESET
+SET
+  active_role   | relation_name | action |      previous      |   current_amount   
+----------------+---------------+--------+--------------------+--------------------
+ postgres       | loan          | DELETE | 93593.800000000000 | 
+ postgres       | loan          | UPDATE | 93594.800000000000 | 93593.800000000000
+ postgres       | loan          | INSERT |                    | 93594.800000000000
+ berka_operator | loan          | UPDATE | 80952              | 80952
+(4 rows)
+
+ROLLBACK
